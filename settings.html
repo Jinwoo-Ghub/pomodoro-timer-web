@@ -8,16 +8,46 @@
 </head>
 <body>
   <main class="container">
-    <h3>Setting</h3>
+    <header class="header">
+      <a href="index.html" class="icon-btn" aria-label="메인으로 돌아가기" title="메인으로 돌아가기">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      </a>
+      <h3>Setting</h3>
+      <span class="header-spacer" aria-hidden="true"></span>
+    </header>
 
-    <div class="field">
-      <label for="timer-minutes">타이머 시간 (분)</label>
-      <input type="number" id="timer-minutes" min="1" max="60" value="25">
+    <section class="card">
+      <div class="field">
+        <label for="timer-minutes">타이머 시간</label>
+        <p class="desc">한 번 집중할 시간을 1~60분 사이로 정해요.</p>
+
+        <div class="stepper">
+          <button type="button" class="step" id="dec-btn" aria-label="1분 줄이기">−</button>
+          <div class="value">
+            <input type="number" id="timer-minutes" min="1" max="60" value="25" inputmode="numeric">
+            <span class="unit">분</span>
+          </div>
+          <button type="button" class="step" id="inc-btn" aria-label="1분 늘리기">+</button>
+        </div>
+
+        <p class="error" id="error" role="alert">1부터 60 사이의 정수를 입력해 주세요.</p>
+      </div>
+
+      <div class="presets" role="group" aria-label="빠른 선택">
+        <button type="button" class="chip" data-minutes="15">15분</button>
+        <button type="button" class="chip" data-minutes="25">25분</button>
+        <button type="button" class="chip" data-minutes="45">45분</button>
+        <button type="button" class="chip" data-minutes="60">60분</button>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button type="button" id="save-btn" class="btn btn-save">저장</button>
+      <a href="index.html" class="btn btn-back">메인으로 돌아가기</a>
     </div>
-
-    <button type="button" id="save-btn" class="btn btn-save">저장</button>
-    <a href="index.html" class="btn btn-back">메인으로 돌아가기</a>
   </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">저장되었습니다.</div>
   <script src="settings.js"></script>
 </body>
 </html>
