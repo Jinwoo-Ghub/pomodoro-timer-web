@@ -12,6 +12,7 @@ const appEl = document.getElementById("app");
 const timerEl = document.getElementById("timer");
 const statusEl = document.getElementById("status");
 const ringEl = document.getElementById("ring-progress");
+const clockEl = document.getElementById("clock");
 const CIRCUMFERENCE = 2 * Math.PI * ringEl.r.baseVal.value;
 
 const STATUS_TEXT = {
@@ -40,6 +41,16 @@ function render() {
 }
 
 render();
+
+function renderClock() {
+  const now = new Date();
+  clockEl.textContent = now.toLocaleTimeString("ko-KR");
+  clockEl.dateTime = now.toTimeString().slice(0, 8);
+  // 다음 초가 시작되는 시점에 맞춰 갱신해 밀림과 건너뜀을 방지
+  setTimeout(renderClock, 1000 - now.getMilliseconds());
+}
+
+renderClock();
 
 function startTimer() {
   if (intervalId !== null || remainingSeconds <= 0) return;

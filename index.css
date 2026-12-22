@@ -105,6 +105,20 @@ h1 {
   transform: rotate(60deg);
 }
 
+/* 현재 시간 */
+.clock {
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.clock time {
+  margin-left: 4px;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
 /* 원형 다이얼 */
 .dial {
   position: relative;
